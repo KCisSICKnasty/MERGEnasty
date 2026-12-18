@@ -1,0 +1,35 @@
+{
+  "ModName": "MERGEnasty",
+  "PluginName": null,
+  "PluginPath": [],
+  "Version": null,
+  "BuildType": "Merge",
+  "Pipelines": [
+    "merge_framework"
+  ],
+  "Tools": [
+    "audit-suite",
+    "bsarch",
+    "caprica",
+    "champollion",
+    "cmake",
+    "fo4edit",
+    "ninja",
+    "papyruscompiler"
+  ],
+  "AssetCounts": {
+    ".ba2": 1,
+    ".cpp": 1,
+    ".psc": 2,
+    ".xml": 3
+  },
+  "ScriptSourceGlobs": [
+    "src/**/*.psc",
+    "Scripts/Source/User/**/*.psc",
+    "Data/Scripts/Source/User/**/*.psc"
+  ],
+  "LoudnessLUFS": null,
+  "BuildCommand": null,
+  "PackageCommand": null,
+  "Notes": "Generated 2026-12-11 by _Tools/scripts/gen_build_configs.py. PluginPath is the newest copy of the most common plugin name in the folder; set it by hand when the canonical build differs. BuildCommand/PackageCommand stay null until a project build script is named, so just build/package fail loudly instead of guessing."
+}

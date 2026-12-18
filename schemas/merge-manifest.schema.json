@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sicknasty.suite/schemas/merge-manifest.schema.json",
+  "title": "MERGEnasty merge manifest",
+  "description": "Deterministic record of one MERGEnasty merge run, its FormID remaps, ESL gate result, asset rewrites, Papyrus collisions, fallback configs and rollback state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "merge_id",
+    "mode",
+    "tool_version",
+    "output_plugin",
+    "inputs",
+    "formid_remaps",
+    "esl_validation",
+    "asset_rewrites",
+    "papyrus_collisions",
+    "fallbacks",
+    "rollback"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "merge_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["dry-run", "apply", "rollback"]
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "path", "sha256", "size_bytes", "flags", "masters"],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "flags": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["esm", "esl", "localized"],
+          "properties": {
+            "esm": {"type": "boolean"},
+            "esl": {"type": "boolean"},
+            "localized": {"type": "boolean"}
+          }
+        },
+        "masters": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filename", "source_path", "sha256", "size_bytes", "load_order_index", "record_count"],
+        "properties": {
+          "filename": {"type": "string", "minLength": 1},
+          "source_path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "load_order_index": {"type": "integer", "minimum": 0},
+          "record_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "formid_remaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_plugin", "old_formid", "new_formid", "record_type", "editor_id", "reason"],
+        "properties": {
+          "source_plugin": {"type": "string", "minLength": 1},
+          "old_formid": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+          "new_formid": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+          "record_type": {"type": "string", "minLength": 1, "maxLength": 4},
+          "editor_id": {"type": "string"},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "esl_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "flag_requested",
+        "flag_applied",
+        "eligible",
+        "min_new_formid",
+        "max_new_formid",
+        "new_record_count",
+        "out_of_bounds_formids",
+        "xedit_error_count"
+      ],
+      "properties": {
+        "flag_requested": {"type": "boolean"},
+        "flag_applied": {"type": "boolean"},
+        "eligible": {"type": "boolean"},
+        "min_new_formid": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+        "max_new_formid": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"},
+        "new_record_count": {"type": "integer", "minimum": 0, "maximum": 2048},
+        "out_of_bounds_formids": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"}
+        },
+        "xedit_error_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "asset_rewrites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_type", "old_path", "new_path", "source_sha256", "dest_sha256"],
+        "properties": {
+          "asset_type": {
+            "type": "string",
+            "enum": ["nif", "bgsm", "bgem", "dds", "pex", "psc", "ba2"]
+          },
+          "old_path": {"type": "string", "minLength": 1},
+          "new_path": {"type": "string", "minLength": 1},
+          "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "dest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "papyrus_collisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["script_name", "status", "source_plugins", "body_sha256s", "hardcoded_formids"],
+        "properties": {
+          "script_name": {"type": "string", "minLength": 1},
+          "status": {
+            "type": "string",
+            "enum": ["identical", "conflict", "rewritten", "deferred"]
+          },
+          "source_plugins": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "uniqueItems": true
+          },
+          "body_sha256s": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "minItems": 1
+          },
+          "hardcoded_formids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^0x[0-9A-F]{8}$"}
+          }
+        }
+      }
+    },
+    "fallbacks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system", "output_file", "sha256", "reason"],
+        "properties": {
+          "system": {
+            "type": "string",
+            "enum": ["robco", "spid", "kid", "bos", "llos"]
+          },
+          "output_file": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "backup_dir", "state", "restored_at_utc", "entries"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "backup_dir": {"type": ["string", "null"]},
+        "state": {
+          "type": "string",
+          "enum": ["pending", "rolled_back", "failed"]
+        },
+        "restored_at_utc": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["original_path", "original_sha256", "backup_path", "action"],
+            "properties": {
+              "original_path": {"type": "string", "minLength": 1},
+              "original_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "backup_path": {"type": ["string", "null"]},
+              "action": {
+                "type": "string",
+                "enum": ["restore", "delete_created", "noop"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

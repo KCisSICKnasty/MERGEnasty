@@ -1,0 +1,59 @@
+[size=6][b]MERGEnasty[/b][/size]
+[size=4]Deterministic Fallout 4 plugin merging with hard ESL and FormID gates[/size]
+
+[line]
+
+[b]What it does[/b]
+MERGEnasty merges Fallout 4 plugins and their assets into one plugin, then proves the result is safe before you install it. It keeps a SHA-256 manifest of every input and output, so any merge can be audited or rolled back exactly.
+
+[b]Core features[/b]
+[list]
+[*][b]Deterministic merges[/b]: the same inputs always produce the same load order and byte-identical manifest.
+[*][b]Master dependency resolver[/b]: reports missing masters, exact circular paths (ModA -> ModB -> ModA) and plugins that load before a master.
+[*][b]ESL gate[/b]: every new FormID must sit inside 0x00000800-0x00000FFF, with at most 2,048 new records. A blocked flag is reported, never forced.
+[*][b]FormID occupancy tracker[/b]: interval-based, low-memory, collision-free allocation with deterministic slot order.
+[*][b]Optional Z3 proof[/b]: when z3-solver is installed, remap distinctness is proven with 32-bit bit-vectors; otherwise the same plan is proven by the interval engine.
+[*][b]Conflict explorer[/b]: read-only terminal and local dashboard views of remaps, Papyrus collisions, asset rewrites, fallbacks and rollback state.
+[*][b]SARIF 2.1.0[/b]: gate failures render natively in VS Code and CI.
+[*][b]Delta patches[/b]: optional xdelta3 patches with SHA-256 sidecars, plus zlib-compressed rollback snapshots.
+[*][b]FOMOD generator[/b]: deterministic info.xml and ModuleConfig.xml that match the SICKnasty suite layout.
+[/list]
+
+[b]Safety guarantees[/b]
+[list]
+[*]Zero-error gate before release: comment lint, manifest schema, canonical round-trip and ESL bounds all run from one command.
+[*]ESL bounds 0x00000800-0x00000FFF enforced, 2,048 record ceiling enforced.
+[*]Every manifest input and output is SHA-256 hashed; rollback verifies hashes before replacing or deleting anything.
+[*]No admin elevation: the executable manifest requests asInvoker only.
+[/list]
+
+[b]Requirements[/b]
+[list]
+[*]Fallout 4 (OG, NG or AE) and your mod manager of choice.
+[*]Windows 10 or 11, 64-bit.
+[*]Optional: xEdit for the full Gate 4 run, xdelta3 for binary delta patches, z3-solver for SMT-backed FormID proofs.
+[/list]
+
+[b]Quick start[/b]
+[code]
+MERGEnasty.exe
+MERGEnasty.exe --version
+MERGEnasty.exe --dry-run tests\fixtures\sample-merge-manifest.json
+MERGEnasty.exe resolve-masters "D:\Mods\MyMerge" --json --emit-graph graph.mmd
+MERGEnasty.exe prove-formids tests\fixtures\sample-merge-manifest.json --json
+MERGEnasty.exe tui tests\fixtures\sample-merge-manifest.json
+MERGEnasty.exe ui --manifest tests\fixtures\sample-merge-manifest.json
+py "D:\Claude\MERGEnasty\tools\run_gates.py" --path "D:\Claude\MERGEnasty" --skip-xedit
+[/code]
+
+[b]Roadmap[/b]
+Dedicated --scan-papyrus, --audit-assets, --rewrite-assets, --pack-ba2, --emit-fallbacks and --build-fomod commands, schema-driven rollback v2, benchmark harness and the MO2 VFS test runner. These are not shipped yet and are not claimed above.
+
+[b]FAQ[/b]
+[b]Does it touch my game folder?[/b] No. It writes only to the output folder you choose and to its own manifest and backup folders.
+[b]Can it flag a plugin ESL when the FormIDs do not fit?[/b] No. The flag is blocked and the report says why.
+[b]Does it need Python?[/b] No. MERGEnasty.exe is a standalone Windows build.
+[b]Will it overwrite my mods?[/b] Only files listed in a manifest you explicitly roll back, and only after SHA-256 verification.
+
+[b]Credits[/b]
+Built by KCisSICKnasty for the SICKnasty Suite. Third-party references and their licenses are listed in RESOURCE_USAGE_MATRIX.md.

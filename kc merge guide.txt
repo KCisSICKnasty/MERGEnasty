@@ -1,0 +1,47 @@
+How to merge Fallout 4 mods, the SICKnasty way:
+
+1. Download the most recent version of xEdit from the Discord server: https://discord.com/invite/5t8RnNQ (xedit-builds channel)
+2. Download z-Edit from here: https://www.nexusmods.com/newvegas/mods/80013
+3. Download LOOT from here: https://www.nexusmods.com/site/mods/439 (we only use it to check for mods that need cleaning)
+4. Download BA2 Archive Version Patcher from here: https://www.nexusmods.com/fallout4/mods/82114
+5. Download BSA Browser (with .BA2 support) from here: https://www.nexusmods.com/fallout4/mods/17061
+6. Download Creation Kit Platform Extended for Fallout 4 from here: https://www.nexusmods.com/fallout4/mods/51165
+6. Download the mods you want to merge through your mod manager of choice
+7. Run LOOT as an executable with your mod manager 
+8. Take note of any dirty edit or ITM messages it flags your mods as having
+9. Close LOOT
+10. Clean any mods flagged by LOOT with xEdit
+11. Run xEdit as an executable with your mod manager
+12. Remove any ESL flags
+13. Resolve all conflicts DIRECTLY into the plugins (don't make patches)
+14. Save and close xEdit
+15. Create an empty mod in your mod manager for your merge
+16. Outside of your mod manager, using BSA Browser, extract all archives from the mods your merging into the empty mod
+17. If the mods your merging have any loose files, move them all into your new mod
+18. Run BA2 Archive Version Patcher as an executable with your mod manager
+19. Set archive version to 1
+20. Set the directory to your Fallout4/Data folder
+21. Click Patch and wait until it finishes
+22. Close BA2 Archive Version Patcher
+23. Run z-Edit as an executable with your mod manager
+24. Choose Fallout 4 and z-Merge
+25. Create a new merge
+26. Name your merge whatever your plugin will be called
+27. Choose Clean merge (it defaults to clobber)
+28. In the next tab, choose all the plugins your merging
+29. In the next tab, check the box in the top left
+30. Click OK
+31. Click Build Merges
+32. Wait for it to finsih
+33. Close z-Edit
+34. Go to the folder that z-Edit created for your merge
+35. Copy everything but the merge folder into your new mod
+36. Run ckpe_loader.exe as an executable with your mod manager
+37. Click File, then Data
+38. Set your merged esp as the main mod
+39. Wait
+40. Click File, then Save
+41. Close the Creation Kit
+42. Open your mod in xEdit
+43. Right click, check for errors
+44. If no errors, congratulations!

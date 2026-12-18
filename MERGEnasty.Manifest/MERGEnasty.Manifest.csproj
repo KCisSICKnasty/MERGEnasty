@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>MERGEnasty.Manifest</RootNamespace>
+    <AssemblyName>MERGEnasty.Manifest</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MERGEnasty.Core\MERGEnasty.Core.csproj" />
+  </ItemGroup>
+
+</Project>

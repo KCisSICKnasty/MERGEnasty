@@ -1,0 +1,53 @@
+# MERGEnasty
+
+KC's (author name "kcissicknasty") Fallout 4 plugin merge tool. Python 3.9+, built to `dist\MERGEnasty.exe` with PyInstaller via `BUILD_EXE.bat`. Lives in `D:\Claude\MERGEnasty` (moved from `D:\Modders Resources\MERGEnasty` on 2026-10-10; launchers use relative paths). Keep replies casual and short.
+
+## Standing rules
+- No comments of any kind in any script you write (Python, Papyrus, xEdit Pascal, batch, PowerShell).
+- Always use MERGEnasty for plugin merges.
+- Flag every plugin that qualifies as ESL.
+- Before calling anything done, review your own work and give KC a short list of anything you'd fix.
+- Never invent facts. Say what you verified and what you're inferring.
+- Never read `D:\nexus_recover_codes.txt`. It's private.
+- Ask before deleting anything KC didn't list.
+
+## Source lineage
+The source merges two lineages: KC's device tree (CCCCC rounds 1-2, OMOD/material-swap remap, XXXX size-0 writer, GUI/console options) and the Necessity 1.6.4 update (`D:\Claude\MERGEnasty update (Necessity 1.6.4)\MERGEnasty_changelog.md`). README.md "Changes in this build" lists everything.
+
+## Decisions to keep
+- Fragment .pex files are NOT renamed, because VMAD stores the fragment script name. `main.py` passes `fragment_rename_maps = None`. Necessity's lineage turned renaming back on with a wrong "resolved by FormID" docstring. Don't re-enable it.
+- XCLC keeps its flag byte (`data[:9]`).
+- XCRI layout: u32 meshes, u32 slots (= 2 x pairs), mesh hashes, then (ref, mesh) pairs. Verified on every vanilla and DLC cell; CCCCC had it wrong.
+- An XCRI that won't parse returns None, so it goes to the validated pass.
+- `_fix_preserved_base_index` (base self index moved) byte-scans only subrecords `fieldmap.fix_record` doesn't fully understand. Scanning parsed fields rewrote XCRI reference low bytes through unaligned windows (SERVO 2026-10-18); `test_preserved_base_xcri.py` guards it.
+- When the base self index moves, `_fix_preserved_base_index` rewrites only xEdit-layout FormID offsets (`xeditschema.formid_offsets`, certain + ambiguous) for subrecords with a known layout; the one-byte-step scan is only for subrecords with no layout. The step scan changed NPC_ ACBS's unused trailing field in CODEX (2026-10-25); `test_preserved_base_schema.py` guards it.
+- Loose `meshes\AnimTextData\**\*.txt` files pack into the general BA2 (`assets._gnrl_packable`), matching Bethesda's archives; other `.txt` files stay loose. `test_animtextdata_packable.py` guards it.
+- The generated `seq\<output>.seq` goes into Main.ba2 through `merge_assets(extra_general=...)`, never loose (KC 2026-10-18). With `pack_general_into_ba2=False` it falls back to loose with the other general files. `test_seq_in_main_ba2.py` guards it.
+- CTDA now uses479 symbolic parameter definitions generated case-insensitively from the pinned primary xEdit table. Do not mix numeric enum namespaces or guess parameters by whether an integer resolves to a record. Alias/package-data substitutions and the GetIsCurrentPackage/RunOnQuestAlias exception are explicit. tools/generate_ctda_table.py and src/test_ctda_symbolic_params.py reproduce/guard the fix. All37 source test scripts passed after this repair; GUI exe not rebuilt.
+- KC2026-10-19: all emitted Suite plugin filenames are lowercase. run_merge normalizes output_name at entry; preserve source filenames/credits and existing FormIDs.
+- The schema stride is wrong for some types (EXPL DATA floats), so `schema_offsets_split` keeps listed and extrapolated offsets apart and only the listed ones are trusted.
+- HEDR numRecords = records + groups.
+- VMAD object format 2 (all FO4 plugins): u16 unused, s16 alias, u32 FormID at +4.
+- KC 2026-11-01: PluginVersion095to10.pas is built in as `mergenasty/esp/header_version.py` (GUI button + `run_mergenasty.py --update-headers`). It patches only the HEDR version float in place (0.94 < v < 0.96 -> 1.0), never reserializes the plugin. Don't run it on MO2 source mods without KC's OK (FCOMiC source pins hash those files). `test_header_version_update.py` guards it. GUI exe not rebuilt yet.
+
+- 2026-11-07: opt-in `fill_free_ids` (run_merge -> MergeEngine -> OwnRecordAllocator). Off by default. When on, new IDs fill unused slots from own_start to 0xFFF, then 0x001 up to own_start, and only then go past 0xFFF, skipping every preloaded/base ID. Use it when merging into an ESL master that is near the range limit. `test_fill_free_ids.py` guards it; 42/42 tests pass. A redirect via consumed_plugin_rename_maps whose target is THIS job's own output gets added as an external master (self-master bug); remaster such inputs by renaming the MAST string instead.
+
+## Comment-free source
+- As of 2026-10-11 every .py under src\ and tools\ and every .bat has zero comments (732 `#` comments and the BUILD_EXE.bat REM block stripped, each file checked to parse to the identical AST). Keep it that way; docstrings stay. The `# -*- coding` line in MERGEnasty.spec is regenerated by PyInstaller on every build.
+
+## Build and data tables
+- `BUILD_EXE.bat` ends with `pause`; from a non-interactive shell run its PyInstaller line directly. To check the exe itself bundles the JSON tables: `py -3 -c "from PyInstaller.archive.readers import CArchiveReader as R; print([k for k in R(r'dist\MERGEnasty.exe').toc if k.endswith('.json')])"`.
+- `BUILD_EXE.bat` bundles `mergenasty\esp\fo4_formid_schema.json` and `fo4_ctda_functions.json` with `--add-data`. Check `build\MERGEnasty\PKG-00.toc` lists both after a build.
+- The loaders silently return `{}` if the JSON is missing; `test_data_tables_present.py` guards that.
+
+## Tests
+- Tests are plain scripts in `src\test_*.py` (28 files). Run each from `src` with `py -3 test_x.py`; they print an "ALL ... PASSED" line and exit non-zero on failure. Every test file needs a `__main__` block or running it as a script silently tests nothing.
+- `test_seq_and_fragments.py` guards the no-fragment-rename decision (checks `main.py` still passes `fragment_rename_maps = None`).
+- Last full run: 2026-10-10, 28/28 pass on Windows (Python 3.14.8).
+
+## Checks already passed
+- Necessity 1.6.4's quest fragment names match its .pex files: `python tools\fragcheck.py src <plugin> <Main.ba2>`.
+- PALADIN 5.0.0 (473 plugins, 45,991 VMAD object values) has no VMAD-object bug: `python tools\vmadcheck.py src <folder of plugins>`.
+
+## Suite project folders (2026-10-11)
+Merge targets live as `<mod>.esp` under `D:\Claude\<mod>\`. C.R.E.S.T. was renamed **G.L.O.S.S.** (`gloss.esp`, Graphics, Livery, Overlays, Schemes and Skins). Do not emit `crest.esp`. Paint/livery sources sit in `D:\Claude\gloss`. SAR/SPAM/workstations/frames in `forge`; MPAMU/T-60 Equipment/jetpacks/headlamps in `servo`; BoS overhauls/Ad Victoriam/Prydwen in `codex`; FCOM/Pip-MANder in `fcomic`; SARRK loot patches in `order`; LEO patches in `relic`. When a merge needs assets from another suite mod, ask before pulling them across.

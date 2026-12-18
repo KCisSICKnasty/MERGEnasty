@@ -1,0 +1,98 @@
+{
+  "asset_rewrites": [
+    {
+      "asset_type": "nif",
+      "dest_sha256": "90e90f549356a5b6553121d1f0021c4c76f5939b4da2dd51b5ca24d5d3ee86a9",
+      "new_path": "Meshes/ModA/Sample.nif",
+      "old_path": "Meshes/ModA/Sample.nif",
+      "source_sha256": "90e90f549356a5b6553121d1f0021c4c76f5939b4da2dd51b5ca24d5d3ee86a9"
+    }
+  ],
+  "esl_validation": {
+    "eligible": true,
+    "flag_applied": true,
+    "flag_requested": true,
+    "max_new_formid": "0x00000800",
+    "min_new_formid": "0x00000800",
+    "new_record_count": 1,
+    "out_of_bounds_formids": [],
+    "xedit_error_count": 0
+  },
+  "fallbacks": [
+    {
+      "output_file": "F4SE/Plugins/RobCo_Patcher/formList/MERGEnasty_Sample.ini",
+      "reason": "Keep shared FormList edits out of the merged plugin.",
+      "sha256": "5b57781760105828ee6831a0bef6745deaaa6c58a27889c012535cb54f37399e",
+      "system": "robco"
+    }
+  ],
+  "formid_remaps": [
+    {
+      "editor_id": "SampleWeapon",
+      "new_formid": "0x00000800",
+      "old_formid": "0x01000800",
+      "reason": "compact_esl",
+      "record_type": "WEAP",
+      "source_plugin": "ModA.esp"
+    }
+  ],
+  "inputs": [
+    {
+      "filename": "ModA.esp",
+      "load_order_index": 0,
+      "record_count": 12,
+      "sha256": "9b236694eb1740a5f85642b71a4ba879f55fe6ac746941cff9cad056775e0040",
+      "size_bytes": 2048,
+      "source_path": "inputs/ModA.esp"
+    },
+    {
+      "filename": "ModB.esp",
+      "load_order_index": 1,
+      "record_count": 4,
+      "sha256": "dc7d61e3e57c42a5b596b115b561b37f3857efdfaa4ad9fb630a2a34c28cccbd",
+      "size_bytes": 1024,
+      "source_path": "inputs/ModB.esp"
+    }
+  ],
+  "merge_id": "4c266ed1b0d424da2e8b9f0fee77783fac6eb7985ee3fe12a8f013781d0bc711",
+  "mode": "apply",
+  "output_plugin": {
+    "filename": "MERGEnasty.Sample.esp",
+    "flags": {
+      "esl": true,
+      "esm": false,
+      "localized": false
+    },
+    "masters": [
+      "Fallout4.esm",
+      "ModA.esp",
+      "ModB.esp"
+    ],
+    "path": "MERGEnasty.Sample.esp",
+    "sha256": "4577b4da2076d0cc42e858f1e5d75fff8e527d2d6735261aa8381abb6100b857",
+    "size_bytes": 4096
+  },
+  "papyrus_collisions": [
+    {
+      "body_sha256s": [
+        "db33bd8f74038ffd704972aea18752a3a211b6c0f29c41b2981bd117ba3bc0e6"
+      ],
+      "hardcoded_formids": [],
+      "script_name": "ModA:SampleScript",
+      "source_plugins": [
+        "ModA.esp",
+        "ModB.esp"
+      ],
+      "status": "identical"
+    }
+  ],
+  "rollback": {
+    "backup_dir": null,
+    "enabled": true,
+    "entries": [],
+    "restored_at_utc": null,
+    "state": "pending"
+  },
+  "schema_version": "1.0.0",
+  "tool_version": "1.0.0"
+}

@@ -1,0 +1,46 @@
+MERGEnasty comparison run 2 - PALADIN 4.0.0 merges
+MERGEnasty source: the updated D:\Modders Resources\MERGEnasty\src (2026-09-27). All 13 of its tests pass. Run with the Fallout 4 + DLC masters as master search folders, no ESL flag, loose assets.
+
+The inputs were the same pre-merge plugins as run 1 (8 jobs: core, Stuff of Legend, PAttP - Stuff of Legend, Abandonment, Improved BoS, Improved Hostile Factions, Improved Institute, Improved Minutemen).
+
+Result: the shipped PALADIN merges were kept. The update fixes three of the six bugs from run 1, but one bug got worse and two remain, so the output still isn't usable as a drop-in replacement.
+
+FIXED since run 1
+2. Master order is translated between sources.
+   The Improved Brotherhood of Steel container entry now points at PATTP_LLE_BoS_PowerArmor_KnightSgt_GATED, as it should.
+3. CELL/WRLD top groups are merged record by record.
+   Record counts now match the PALADIN merges (core 1714 = 1714, Abandonment 39 = 39).
+4. The Nuka-World worldspace override now has the right master index (0300290F, DLCNukaWorld).
+1. Mostly fixed. Plain self-references are re-indexed when the first plugin gains masters. What's still broken is listed under bug 1b below.
+
+WORSE
+5. Every one of the base plugin's own FormIDs is now renumbered.
+   Run 1 changed 54 of the base plugin's IDs. Run 2 changes all of them: core 1274 of 1274, Stuff of Legend 392 of 392.
+   Every plugin that masters the base plugin would break: all of PALADIN's patches, More Legendary Effects - Stuff of Legend, and third-party patches.
+   A merge into an existing master has to keep the base plugin's FormIDs.
+
+STILL BROKEN
+1b. Self-references inside script Struct and Array of Struct properties are not re-indexed.
+   In mergenasty/esp/fieldmap.py, _vmad_value_size returns None for property types 6, 7, 16 and 17. The rest of that script's properties are then left untouched.
+   Example: PATTP_ListInjection_RustyT51ForRaiders still holds 01000839 / 01000837 / 0100083A, which now point into DLCRobot.esm instead of the merged plugin.
+   There are 89 such references in quest scripts, plus 4 in object mod (OMOD) DATA properties.
+   Part of the report's 1196 "possible unresolved references" come from this bug.
+6. Chained merges are still not tracked.
+   Power Armor to the People - Stuff of Legend still masters "Stuff of Legend - Far Harbor.esp". Improved Hostile Factions still masters "Power Armor to the People - Automatron.esp". Both of those plugins were merged away in the same job set.
+   The new rename_map feature only covers re-merges of the same output, not one merge feeding another.
+
+WHERE MERGENASTY GOT IT RIGHT AND PALADIN DIDN'T
+Running this comparison turned up two bugs in PALADIN's own merges. Both are fixed in the rebuilt zip:
+- paladin abandonment.esp: the POIMilitaryMC07 cell (Fallout4.esm 00E4BB) had 1 byte of its height map changed by an old master-index remap. MERGEnasty's copy matched the source. PALADIN's copy is now restored to the source bytes, and a scan of every cell and worldspace override in the package against Fallout4.esm found no other cases.
+- The Improved series merge engine treated the NPC height floats (NAM4/NAM6) as FormIDs, which turned 1.0 into garbage. It also didn't translate the legendary template (LTPT) and a few other reference fields. That caused the "LvlSynth_Institute LTPT could not be resolved" errors in the latest xEdit log, and it had added some Improved plugins as masters they didn't need. MERGEnasty handles these fields correctly. The engine is fixed and all 16 Improved patches have been rebuilt and checked field by field against their sources.
+
+Where the two merges agree
+Non-cell record content is the same apart from the reference bugs above. The records that more than one source edits resolve the same way in both.
+
+About the SEQ file
+MERGEnasty again wrote a .seq file for 31 Start Game Enabled quests. Those quests are script-only with no scenes or dialogue, so PALADIN doesn't add one.
+
+Suggested MERGEnasty fixes, in priority order
+1. Keep the base plugin's FormIDs when merging into an existing plugin (bug 5).
+2. Walk Struct and Array of Struct VMAD properties (types 6, 7, 16, 17) and OMOD DATA properties when remapping (bug 1b).
+3. Let a job set carry renames forward, so later merges re-point masters that earlier merges consumed (bug 6).
