@@ -496,3 +496,10 @@ Use **Import FOMOD Archive** for an archive, or **Add Mod Folder** for an extrac
 The Windows build uses .NET 9 or newer to publish the vendored Dylbill installer alongside MERGEnasty. Keep the `tools/standalone-fomod` folder beside the packaged MERGEnasty executable. The separate installer component and Nexus Mods engine retain their GPL-3.0 licenses and attribution in `vendor/standalone-fomod`. Dylbill source is pinned at `a1c53051aafa74dd9a1900ce2d109efef50a1bf4`.
 
 This wizard is an import tool for merging. Release installer tests still run in MO2 and Vortex.
+
+## Repository, CI & License
+
+- See [ECOSYSTEM.md](ECOSYSTEM.md) for cross-links to related `KCisSICKnasty` repositories and customized forks.
+- Automated Python/JSON syntax checks run via `.github/workflows/ci.yml`.
+- Third-party `vendor/`, `build/`, `dist/`, and compiled binaries are excluded via `.gitignore`.
+- Licensed under the [MIT License](LICENSE).
