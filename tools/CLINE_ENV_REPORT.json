@@ -1,51 +1,51 @@
-﻿{
-    "Status":  "SUCCESS",
-    "Timestamp":  "2026-10-30 11:19:11",
-    "PathsChecked":  [
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\FO4Edit\\FO4Edit.exe",
-                             "Name":  "FO4Edit Executable"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\xEdit 4.1.5q\\xFOEdit.exe",
-                             "Name":  "xEdit 4.1.5q Binary"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\Claude\\MERGEnasty\\src\\mergenasty\\main.py",
-                             "Name":  "MERGEnasty Core Engine"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "C:\\PapyrusCompiler\\PapyrusCompiler.exe",
-                             "Name":  "Papyrus Headless Compiler"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "C:\\PapyrusCompiler\\Institute_Papyrus_Flags.flg",
-                             "Name":  "Institute Papyrus Flags"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\Modders Resources\\VRAMr\\VRAMr\\tools\\texconv.exe",
-                             "Name":  "DirectX Texture Converter"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\Modders Resources\\bsarch.exe",
-                             "Name":  "BA2 Archive Compiler"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\Modders Resources\\Runalip\\Runalip.exe",
-                             "Name":  "Runalip Lip-Sync Engine"
-                         },
-                         {
-                             "Valid":  true,
-                             "Path":  "D:\\Blender\\blender.exe",
-                             "Name":  "Blender 3D Suite"
-                         }
-                     ]
+{
+  "Status": "SUCCESS",
+  "Timestamp": "2026-10-30 11:19:11",
+  "PathsChecked": [
+    {
+      "Valid": true,
+      "Path": "D:\\FO4Edit\\FO4Edit.exe",
+      "Name": "FO4Edit Executable"
+    },
+    {
+      "Valid": true,
+      "Path": "D:\\xEdit 4.1.5q\\xFOEdit.exe",
+      "Name": "xEdit 4.1.5q Binary"
+    },
+    {
+      "Valid": true,
+      "Path": "D:\\Claude\\MERGEnasty\\src\\mergenasty\\main.py",
+      "Name": "MERGEnasty Core Engine"
+    },
+    {
+      "Valid": true,
+      "Path": "C:\\PapyrusCompiler\\PapyrusCompiler.exe",
+      "Name": "Papyrus Headless Compiler"
+    },
+    {
+      "Valid": true,
+      "Path": "C:\\PapyrusCompiler\\Institute_Papyrus_Flags.flg",
+      "Name": "Institute Papyrus Flags"
+    },
+    {
+      "Valid": true,
+      "Path": "D:\\Modders Resources\\VRAMr\\VRAMr\\tools\\texconv.exe",
+      "Name": "DirectX Texture Converter"
+    },
+    {
+      "Valid": true,
+      "Path": "D:\\Modders Resources\\bsarch.exe",
+      "Name": "BA2 Archive Compiler"
+    },
+    {
+      "Valid": true,
+      "Path": "D:\\Modders Resources\\Runalip\\Runalip.exe",
+      "Name": "Runalip Lip-Sync Engine"
+    },
+    {
+      "Valid": true,
+      "Path": "D:\\Blender\\blender.exe",
+      "Name": "Blender 3D Suite"
+    }
+  ]
 }

@@ -1,56 +1,56 @@
-﻿{
-    "Status":  "SUCCESS",
-    "Timestamp":  "2026-10-30 10:11:25",
-    "HeadersStaged":  [
-                          {
-                              "Name":  "GardenOfEdenScriptExtender",
-                              "File":  "GEPE_Core.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "RuntimeDatabase",
-                              "File":  "RuntimeByZzyxzz.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "FO4StringUtils",
-                              "File":  "FO4StringUtils.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "BakaFramework",
-                              "File":  "BakaFrameworkCore.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "BaseObjectSwapper",
-                              "File":  "BaseObjectSwapper.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "RandomEncounterFramework",
-                              "File":  "RandomEncounterFramework.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "ActorVelocityFramework",
-                              "File":  "ActorVelocityFramework.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "ImmersiveAnimationFramework",
-                              "File":  "IAF_Core.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "DriveablesFramework",
-                              "File":  "DriveablesFramework.psc",
-                              "Staged":  true
-                          },
-                          {
-                              "Name":  "ModSwitchFramework",
-                              "File":  "ModSwitchFramework.psc",
-                              "Staged":  true
-                          }
-                      ]
+{
+  "Status": "SUCCESS",
+  "Timestamp": "2026-10-30 10:11:25",
+  "HeadersStaged": [
+    {
+      "Name": "GardenOfEdenScriptExtender",
+      "File": "GEPE_Core.psc",
+      "Staged": true
+    },
+    {
+      "Name": "RuntimeDatabase",
+      "File": "RuntimeByZzyxzz.psc",
+      "Staged": true
+    },
+    {
+      "Name": "FO4StringUtils",
+      "File": "FO4StringUtils.psc",
+      "Staged": true
+    },
+    {
+      "Name": "BakaFramework",
+      "File": "BakaFrameworkCore.psc",
+      "Staged": true
+    },
+    {
+      "Name": "BaseObjectSwapper",
+      "File": "BaseObjectSwapper.psc",
+      "Staged": true
+    },
+    {
+      "Name": "RandomEncounterFramework",
+      "File": "RandomEncounterFramework.psc",
+      "Staged": true
+    },
+    {
+      "Name": "ActorVelocityFramework",
+      "File": "ActorVelocityFramework.psc",
+      "Staged": true
+    },
+    {
+      "Name": "ImmersiveAnimationFramework",
+      "File": "IAF_Core.psc",
+      "Staged": true
+    },
+    {
+      "Name": "DriveablesFramework",
+      "File": "DriveablesFramework.psc",
+      "Staged": true
+    },
+    {
+      "Name": "ModSwitchFramework",
+      "File": "ModSwitchFramework.psc",
+      "Staged": true
+    }
+  ]
 }
