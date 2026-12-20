@@ -766,14 +766,14 @@ def cmd_merge(args) -> int:
         drop_orphan_facegen_voice=args.drop_orphan_facegen_voice,
         own_start=args.own_start,
         fill_free_ids=args.fill_free_ids,
-        plan_only=bool(args.dry_run),
+        plan_only=bool(getattr(args, "dry_run", False)),
     )
 
     if not run.ok:
         print(run.error, file=sys.stderr)
         return 2
 
-    if args.dry_run:
+    if getattr(args, "dry_run", False):
         report = {
             "ok": True,
             "dry_run": True,
@@ -801,7 +801,7 @@ def cmd_merge(args) -> int:
     if not args.no_manifest:
         package_dir = os.path.dirname(run.plugin_path)
         backup = None
-        if args.backup and os.path.isdir(package_dir) and _walk_files(package_dir):
+        if getattr(args, "backup", False) and os.path.isdir(package_dir) and _walk_files(package_dir):
             try:
                 backup = _backup_tree(package_dir, os.path.join(out_root, ".mergenasty_backup", args.name))
                 log(f"pre-merge backup written to {backup['dir']}")
